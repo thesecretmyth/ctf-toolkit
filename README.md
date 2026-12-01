@@ -11,6 +11,8 @@ Scripts and payloads used in CTF and Hack The Box writeups. Each item was used i
 | `payloads/` | C payloads used during exploitation |
 | `exploits/` | Per-target exploit code, currently empty |
 
+---
+
 ## Recon
 
 ### adcs-mask-parser.py
@@ -29,6 +31,8 @@ PowerShell ping sweep and port scan for a /24 subnet. Default ports: 53, 88, 135
 .\psmap.ps1 10.10.11
 .\psmap.ps1 10.10.11 -Ports 80,443,445
 ```
+
+---
 
 ## Scripts
 
@@ -64,6 +68,8 @@ Extracts DPAPI master keys and credential blobs from a decrypted volume. Run `re
 ./dump_dpapi.sh bl_mnt/dislocker-file dpapi
 ```
 
+---
+
 ## Payloads
 
 ### extrev.c
@@ -97,15 +103,3 @@ DLL sideload launcher for a 32-bit .NET service binary. On load it starts PowerS
 ```sh
 i686-w64-mingw32-gcc -shared -o version.dll versiondll.c -mwindows
 ```
-
-## Usage notes
-
-- Review each script before running it. IPs, hostnames, and paths in the source are examples from the original run.
-- Compile the Windows payloads yourself and check the target architecture.
-- Some scripts expect `dislocker-fuse`, `pytsk3`, MinGW, or a Windows host.
-
-## Rules
-
-- Use only on systems you are authorized to test.
-- Do not commit credentials, flags, or target-specific secrets.
-- Keep new scripts self-contained and add a header with usage, dependencies, and build steps.
